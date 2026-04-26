@@ -22,10 +22,10 @@ data = yf.download(all_tickers, start="2021-01-01", auto_adjust=True)['Close']
 print(data.head())
 print(data.shape)
 print(data.info())
-print(data.isnull().sum()) # Since, there are no missing elements, we don't drop anything. If there was some missing elements, we would have dropped the columns with missing data.
-
+print(data.isnull().sum()) 
 
 # Data Processing: Log Returns & Sector Medians
+data=data.dropna()
 log_returns = np.log(data / data.shift(1))
 # We use log returns over arithmetic returns because they are symmetric and additive over time.
 # We use medians instead of means to reduce the impact of outliers. The growth of NVDA, was too volaltile for sector means. I should have invested in it.
